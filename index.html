@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>안녕, 바이브코딩! 👋</title>
+  <meta name="description" content="바이브코딩 입문자를 위한 간단한 HTML 인사 페이지" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>👋</text></svg>">
+  <style>
+    /* —— 기본 스타일 (초보 친화적, 주석으로 설명해요) —— */
+    :root {
+      --bg: #f7fafc;
+      --fg: #1a202c;
+      --muted: #4a5568;
+      --accent: #2563eb;
+      --card: #ffffff;
+      --shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+    /* 다크모드 색상 변수 */
+    .dark {
+      --bg: #0b0f19;
+      --fg: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --card: #0f172a;
+      --shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Apple SD Gothic Neo, '맑은 고딕', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      display: grid;
+      min-height: 100dvh;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand .logo {
+      font-size: 28px; line-height: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+    }
+    .brand h1 { font-size: 20px; margin: 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid rgba(0,0,0,0.1);
+      background: linear-gradient(180deg, #fff, #f3f4f6);
+      color: var(--fg);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform .06s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .accent { background: var(--accent); color: white; border-color: transparent; }
+
+    .content { display: grid; gap: 20px; }
+
+    .hero {
+      display: grid;
+      gap: 8px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(37,99,235,0.06), transparent);
+      border-radius: 12px;
+    }
+    .hero h2 { margin: 0; font-size: clamp(22px, 3.2vw, 28px); }
+    .hero p { margin: 0; }
+
+    .row { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) {
+      .row { grid-template-columns: 1fr auto; align-items: end; }
+    }
+
+    .field {
+      display: grid; gap: 6px;
+    }
+    label { font-weight: 600; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--fg);
+    }
+
+    .divider { height: 1px; background: rgba(0,0,0,0.08); margin: 8px 0 12px; }
+
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .badge {
+      font-size: 12px; padding: 6px 10px; border-radius: 999px;
+      background: rgba(37,99,235,0.1); color: var(--accent); font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <!-- 상단 헤더: 로고/제목 + 다크모드 토글 버튼 -->
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">👋</div>
+        <div>
+          <h1 id="title">안녕, 바이브코딩!</h1>
+          <div class="muted">HTML로 만드는 아주 첫 번째 페이지</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="toggleTheme" class="btn" type="button" aria-pressed="false" aria-label="다크 모드 토글">다크모드</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <!-- 히어로 섹션: 인사 문구와 현재 시간 -->
+      <section class="hero" aria-live="polite">
+        <h2 id="greeting">반가워요! 오늘도 멋진 코딩 항해를 시작해볼까요? 🚀</h2>
+        <p><span class="muted">현재 시간</span> · <strong id="clock">--:--:--</strong></p>
+      </section>
+
+      <!-- 이름을 입력해서 인사말을 바꿔보는 작은 인터랙션 -->
+      <section class="row" aria-labelledby="nameLabel">
+        <div class="field">
+          <label id="nameLabel" for="name">당신의 이름(닉네임)을 입력해 보세요</label>
+          <input id="name" type="text" placeholder="예) 준상, JAY, 또는 당신의 멋진 닉네임" />
+        </div>
+        <div>
+          <button id="sayHello" class="btn accent" type="button">인사하기</button>
+        </div>
+      </section>
+
+      <!-- 오늘의 목표 입력 (로컬스토리지 자동 저장) -->
+      <section class="field" aria-labelledby="goalLabel">
+        <label id="goalLabel" for="todayGoal">오늘의 목표 🎯</label>
+        <input id="todayGoal" type="text" placeholder="예) HTML/CSS 기초 마스터하기!" />
+        <span class="muted" style="font-size: 13px;">💾 입력하면 자동으로 저장돼요!</span>
+      </section>
+
+      <div class="divider" role="separator" aria-hidden="true"></div>
+
+      <!-- 학습 포인트: 아주 간단한 설명 -->
+      <section aria-labelledby="learn">
+        <h3 id="learn">오늘의 학습 포인트 ✨</h3>
+        <ul>
+          <li><strong>HTML</strong>: 페이지의 뼈대를 만드는 언어예요 (제목, 문단, 버튼 등).</li>
+          <li><strong>CSS</strong>: 색, 간격, 레이아웃 등 페이지를 예쁘게 꾸며줘요.</li>
+          <li><strong>JavaScript</strong>: 버튼 클릭 시 인사말 바꾸기, 시계 업데이트 같은 동작을 담당해요.</li>
+        </ul>
+      </section>
+    </section>
+
+    <footer>
+      <span class="muted">© 2025 Vibe Coding · 구름 과정 데모</span>
+      <span class="badge" id="modeBadge" aria-live="polite">Light</span>
+    </footer>
+  </main>
+
+  <script>
+    // —— JavaScript로 작은 기능을 더해요 ——
+
+    // 실시간 시계
+    const clockEl = document.getElementById('clock');
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${hh}:${mm}:${ss}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 인사말 업데이트
+    const input = document.getElementById('name');
+    const btn = document.getElementById('sayHello');
+    const greeting = document.getElementById('greeting');
+
+    function sayHello() {
+      const who = input.value.trim();
+      if (who.length > 0) {
+        greeting.textContent = `${who}님, 환영해요! 오늘도 즐거운 바이브코딩! ✨`;
+      } else {
+        greeting.textContent = `반가워요! 오늘도 멋진 코딩 항해를 시작해볼까요? 🚀`;
+      }
+    }
+    btn.addEventListener('click', sayHello);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sayHello(); });
+
+    // 다크모드 토글 (브라우저에 저장해서 다음에도 기억)
+    const toggle = document.getElementById('toggleTheme');
+    const badge = document.getElementById('modeBadge');
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.textContent = isDark ? '라이트모드' : '다크모드';
+      badge.textContent = isDark ? 'Dark' : 'Light';
+    }
+
+    const saved = localStorage.getItem('vibe-theme');
+    // 시스템 선호도 따라가기(저장 값 우선)
+    if (saved) {
+      applyTheme(saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+    }
+
+    toggle.addEventListener('click', () => {
+      const nowDark = !document.documentElement.classList.contains('dark');
+      applyTheme(nowDark ? 'dark' : 'light');
+      localStorage.setItem('vibe-theme', nowDark ? 'dark' : 'light');
+    });
+
+    // 오늘의 목표 - 로컬스토리지 자동 저장/불러오기
+    const goalInput = document.getElementById('todayGoal');
+    const GOAL_KEY = 'vibe-today-goal';
+
+    // 페이지 로드 시 저장된 목표 불러오기
+    function loadGoal() {
+      const savedGoal = localStorage.getItem(GOAL_KEY);
+      if (savedGoal) {
+        goalInput.value = savedGoal;
+      }
+    }
+
+    // 목표 저장하기
+    function saveGoal() {
+      localStorage.setItem(GOAL_KEY, goalInput.value);
+    }
+
+    // 입력할 때마다 자동 저장 (디바운스 적용)
+    let saveTimeout;
+    goalInput.addEventListener('input', () => {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(saveGoal, 500); // 0.5초 후 저장
+    });
+
+    // 페이지 떠날 때도 저장
+    goalInput.addEventListener('blur', saveGoal);
+
+    // 페이지 로드 시 실행
+    loadGoal();
+  </script>
+</body>
+</html>
